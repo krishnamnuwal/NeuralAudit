@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralAudit — Security & Observability for AI Agents</title>
+  <meta name="description" content="Open-source execution tracing, prompt-injection evaluation, and tool policy enforcement for autonomous AI agents." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #121722;
+      --border: #232b3a;
+      --text: #e6edf3;
+      --muted: #9aa6b8;
+      --accent: #2dd4bf;
+      --accent-dim: rgba(45, 212, 191, 0.12);
+      --blue: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 72px 0 48px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #081214;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; text-decoration: none; }
+    .btn:hover { text-decoration: none; border-color: var(--muted); }
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.5rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; max-width: 680px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .arch-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; background: #0f141e; }
+    tr:last-child td { border-bottom: none; }
+    pre {
+      background: #080b10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      color: #c9d1d9;
+    }
+    .legal { color: var(--muted); font-size: 0.9rem; max-width: 760px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="brand-icon">NA</div>
+          <span>NeuralAudit</span>
+        </div>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#stack">AWS Stack</a>
+          <a href="https://github.com/krishnamnuwal/neuralaudit">GitHub</a>
+          <a href="mailto:hello@neuralaudit.dev">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: none;">
+      <div class="badge">AI Agent Security & Observability · v0.1</div>
+      <h1>Observe, evaluate, and enforce tool policies on autonomous AI agents.</h1>
+      <p class="lead">
+        Autonomous agents can follow malicious instructions, misuse tools, leak secrets, or trigger unintended actions.
+        NeuralAudit is an open-source runtime layer and evaluation workbench built for AI engineers and security researchers.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/krishnamnuwal/neuralaudit">View Source on GitHub</a>
+        <a class="btn" href="mailto:hello@neuralaudit.dev">hello@neuralaudit.dev</a>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Core Capabilities</h2>
+      <p class="sub">Four focused modules in the v0.1 MVP — designed to run locally today and scale into a hosted red-teaming and observability platform on AWS.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Agent Execution Tracing</h3>
+          <p>Capture every model call, tool invocation, input/output payload, latency, and allow/block decision in structured storage.</p>
+        </div>
+        <div class="card">
+          <h3>Prompt-Injection Evaluation</h3>
+          <p>Run controlled suites (10 built-in benign, injection, exfiltration, and tool-abuse cases) to catch regressions before release.</p>
+        </div>
+        <div class="card">
+          <h3>Tool Access Control</h3>
+          <p>Enforce allowlists, denylists, and regex argument policies before high-risk tool calls execute.</p>
+        </div>
+        <div class="card">
+          <h3>Security Dashboard</h3>
+          <p>Inspect trace history, filter flagged events, and track evaluation pass rates in a lightweight Streamlit UI.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture</h2>
+      <p class="sub">NeuralAudit sits directly between the agent runtime and tool execution so policies and detection run synchronously before side effects occur.</p>
+      <div class="arch-box">
+        <svg viewBox="0 0 820 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NeuralAudit architecture diagram">
+          <defs>
+            <style>
+              .box { fill: #0f141e; stroke: #2c374c; stroke-width: 1.5; rx: 10; }
+              .blue { fill: #0f1c2e; stroke: #60a5fa; stroke-width: 1.5; rx: 10; }
+              .teal-dash { fill: rgba(45,212,191,0.05); stroke: #2dd4bf; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 12; }
+              .teal { fill: #0d1f21; stroke: #2dd4bf; stroke-width: 1.2; rx: 8; }
+              .t-main { fill: #e6edf3; font-family: system-ui, sans-serif; font-size: 14px; font-weight: 600; text-anchor: middle; }
+              .t-sub { fill: #9aa6b8; font-family: system-ui, sans-serif; font-size: 11px; text-anchor: middle; }
+              .line { stroke: #64748b; stroke-width: 1.5; }
+            </style>
+          </defs>
+          <rect class="box" x="285" y="10" width="250" height="44" />
+          <text class="t-main" x="410" y="37">Developer / Agent App</text>
+          <line class="line" x1="410" y1="54" x2="410" y2="74" />
+
+          <rect class="blue" x="235" y="74" width="350" height="50" />
+          <text class="t-main" x="410" y="96">AI Agent Runtime</text>
+          <text class="t-sub" x="410" y="113">LLM Calls · Tools · LangGraph / AgentCore</text>
+          <line class="line" x1="410" y1="124" x2="410" y2="144" />
+
+          <rect class="teal-dash" x="70" y="144" width="680" height="68" />
+          <text class="t-sub" x="410" y="162" style="fill:#2dd4bf;font-weight:600;">NeuralAudit Security Layer</text>
+          <rect class="teal" x="95" y="170" width="190" height="32" />
+          <text class="t-sub" x="190" y="190" style="fill:#e6edf3;">Execution Tracer</text>
+          <rect class="teal" x="315" y="170" width="190" height="32" />
+          <text class="t-sub" x="410" y="190" style="fill:#e6edf3;">Injection Detector & Evals</text>
+          <rect class="teal" x="535" y="170" width="190" height="32" />
+          <text class="t-sub" x="630" y="190" style="fill:#e6edf3;">Tool Policy Engine</text>
+
+          <line class="line" x1="255" y1="212" x2="255" y2="232" />
+          <line class="line" x1="565" y1="212" x2="565" y2="232" />
+
+          <rect class="box" x="115" y="232" width="280" height="42" />
+          <text class="t-sub" x="255" y="250" style="fill:#e6edf3;font-weight:600;">Trace Store</text>
+          <text class="t-sub" x="255" y="265">SQLite (local) → DynamoDB + S3 (AWS)</text>
+
+          <rect class="box" x="425" y="232" width="280" height="42" />
+          <text class="t-sub" x="565" y="250" style="fill:#e6edf3;font-weight:600;">Security Dashboard</text>
+          <text class="t-sub" x="565" y="265">Streamlit (local) → Hosted ECS Service</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2>Local MVP & AWS Production Roadmap</h2>
+      <p class="sub">Start zero-cost locally, then move semantic evaluation, trace replay, and hosted dashboards onto AWS.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>v0.1 Local MVP</th>
+            <th>AWS Production Stack</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Runtime & Framework</td>
+            <td>Python · FastAPI · LangGraph-ready wrappers</td>
+            <td>LangGraph / custom agents on Amazon Bedrock AgentCore Runtime</td>
+          </tr>
+          <tr>
+            <td>Detection & Red-Team Judging</td>
+            <td>Deterministic rule engine (zero API cost)</td>
+            <td>Amazon Bedrock judge & attack-generation models + AgentCore Evaluations</td>
+          </tr>
+          <tr>
+            <td>API & Hosting</td>
+            <td>FastAPI (local uvicorn)</td>
+            <td>AWS ECS Fargate / Lambda</td>
+          </tr>
+          <tr>
+            <td>Storage & Eval Datasets</td>
+            <td>SQLite</td>
+            <td>Amazon DynamoDB (traces) + Amazon S3 (eval suites & artifacts)</td>
+          </tr>
+          <tr>
+            <td>Testing</td>
+            <td>Pytest + 10 controlled security cases</td>
+            <td>Automated CI/CD red-team pipeline</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick Start</h2>
+      <pre>git clone https://github.com/krishnamnuwal/neuralaudit.git
+cd neuralaudit
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pytest && python demo.py
+streamlit run dashboard.py</pre>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy & Terms</h2>
+      <p class="legal">
+        <strong>Privacy:</strong> This landing page uses no tracking cookies or third-party analytics and does not collect form data. If you email us, your message is used strictly to respond to your inquiry.<br /><br />
+        <strong>Terms:</strong> NeuralAudit v0.1 is provided as-is under the MIT License for defensive testing, agent observability, and authorized security evaluation only. Do not use red-team test cases against systems you do not own or have permission to test.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 NeuralAudit · Built by Krishnam Nuwal (IIT Kanpur)</span>
+      <span>
+        <a href="https://github.com/krishnamnuwal/neuralaudit">GitHub</a> ·
+        <a href="mailto:hello@neuralaudit.dev">hello@neuralaudit.dev</a> ·
+        <a href="#privacy">Privacy & Terms</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
